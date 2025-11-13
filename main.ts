@@ -6,8 +6,8 @@
 //% blockNamespace=sprites
 //% blockId=sprites_capture_screen_blitted_screen_image 
 //% block="screen image controlled size scale x %sx scale y %sy"
-//% group=Scale
-function captureScreenImageBySize(sx: number, sy: number) {
+//% group=Scale blockSetVariable=screenCaptureSprite weight=2
+function captureScreenImageBySize(sx: number, sy: number): Sprite {
   pause(0); // for it to pause before captuing stuff currently now on the screen
 
   const createScreenCapturedImage = image.create(sx, sy);
@@ -21,9 +21,21 @@ function captureScreenImageBySize(sx: number, sy: number) {
   return drawImage;
 }
 
+namespace sprites {
+    //% blockId="sprites_captured_screen_image_by_size" block="screen image controlled size scale x %sx scale y %sy"
+    //% blockAliasFor=captureScreenImageBySize  weight=1
+    export function __captureScreenImageBySize(sx: number, sy: number): Sprite {
+    return captureScreenImageBySize(sx, sy)
+    }
+}
+
 interface Sprite {
     /**
      * @deprecated you can still use it but only for sprites not screen capture even though it can adjust size scale by factor too
      */
     setScale(value: number, anchor?: ScaleAnchor): void
+    /**
+    * @deprecated you can still use it but only for sprites not screen capture even though it can adjust size scale by factor too
+    */
+    changeScale(value: number, anchor?: ScaleAnchor): void
 }
