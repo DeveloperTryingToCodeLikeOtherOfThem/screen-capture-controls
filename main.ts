@@ -24,6 +24,7 @@ function captureScreenImageBySize(sx: number, sy: number): Sprite {
 namespace sprites {
     //% blockId="sprites_captured_screen_image_by_size" block="screen image controlled size scale x %sx scale y %sy"
     //% blockAliasFor=captureScreenImageBySize  weight=1
+    //% group=Scale
     export function __captureScreenImageBySize(sx: number, sy: number): Sprite {
     return captureScreenImageBySize(sx, sy)
     }
