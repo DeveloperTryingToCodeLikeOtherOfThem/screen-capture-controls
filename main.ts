@@ -7,6 +7,8 @@
 //% blockId=sprites_capture_screen_blitted_screen_image 
 //% block="screen image controlled size scale x %sx scale y %sy"
 //% group=Scale blockSetVariable=screenCaptureSprite weight=2
+//% sx.defl=160
+//% sy.defl=120
 function captureScreenImageBySize(sx: number, sy: number): Sprite {
   pause(0); // for it to pause before captuing stuff currently now on the screen
 
@@ -17,6 +19,8 @@ function captureScreenImageBySize(sx: number, sy: number): Sprite {
       0, 0, screen.width, screen.height, // the stretch of the size to the total area screen width and height image screen data
   true, false);
 
+  if (sx > screen.width || sy > screen.height) throw "TOO BIG MAXIMUM SCREENS WIDTH AND HEIGHT"
+
   const drawImage = sprites.create(createScreenCapturedImage, -1);
   return drawImage;
 }
@@ -25,6 +29,8 @@ namespace sprites {
     //% blockId="sprites_captured_screen_image_by_size" block="screen image controlled size scale x %sx scale y %sy"
     //% blockAliasFor=captureScreenImageBySize  weight=1
     //% group=Scale
+    //% sx.defl=160
+    //% sy.defl=120
     export function __captureScreenImageBySize(sx: number, sy: number): Sprite {
     return captureScreenImageBySize(sx, sy)
     }
